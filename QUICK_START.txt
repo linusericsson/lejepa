@@ -1,0 +1,168 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    LeJEPA MINIMAL TRAINING - QUICK START                  ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📍 LOCATION
+   C:\Users\leric\Downloads\lejepa.worktrees\agents-minimal-lejepa-training-local
+
+🚀 START HERE - ONE COMMAND:
+   install_and_run.bat
+   
+   This will:
+   ✓ Install all dependencies
+   ✓ Verify CUDA GPU is available
+   ✓ Run 10-epoch quick test (~10 minutes)
+   ✓ Display success/failure
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 AVAILABLE SCRIPTS
+
+   install_only.bat
+   └─ Install dependencies and verify setup (no training)
+   
+   install_and_run.bat
+   └─ Install dependencies + run 10-epoch quick test (~10 min)
+   
+   full_training.bat
+   └─ Run full 800-epoch training (~2 hours)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💻 MANUAL COMMANDS
+
+   Install deps:
+   $ pip install torch torchvision timm wandb hydra-core datasets huggingface-hub
+
+   Quick test (10 epochs):
+   $ python minimal_train.py +lamb=0.02 +V=4 +proj_dim=16 +lr=2e-3 +bs=64 +epochs=10
+
+   Full training (800 epochs):
+   $ python minimal_train.py +lamb=0.02 +V=4 +proj_dim=16 +lr=2e-3 +bs=256 +epochs=800
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ TIMING EXPECTATIONS
+
+   Quick Test (10 epochs, bs=64):
+   • Time: ~5-10 minutes
+   • GPU VRAM: ~2GB
+   • Purpose: Validate setup works
+
+   Full Training (800 epochs, bs=256):
+   • Time: ~2 hours on single GPU
+   • GPU VRAM: ~6GB
+   • Expected accuracy: 90%+
+   • Purpose: Production-ready model
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 MONITORING
+
+   View training progress in real-time:
+   https://wandb.ai/your-username/LeJEPA
+
+   Shows:
+   • Live loss curves (SIGReg, invariance, probe loss)
+   • Test accuracy per epoch
+   • Training stability
+
+   First time using wandb? Run:
+   $ wandb login
+   Then paste your API key from https://wandb.ai/authorize
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION
+
+   README_SETUP.md
+   └─ Complete setup guide with troubleshooting
+
+   SETUP_GUIDE.md
+   └─ Detailed configuration reference
+
+   MINIMAL.md
+   └─ Original minimal example from paper
+
+   README.md
+   └─ Main project documentation
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ REQUIREMENTS
+
+   ✓ Python 3.8+
+   ✓ NVIDIA GPU (CUDA-capable)
+   ✓ ~6GB GPU VRAM (for batch_size=256)
+   ✓ ~5GB disk space
+   ✓ Internet (for dataset download)
+
+   Verify GPU:
+   $ nvidia-smi
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING
+
+   CUDA not available?
+   → Check: python -c "import torch; print(torch.cuda.is_available())"
+   → Verify nvidia-smi works
+   → Update NVIDIA driver if needed
+
+   Out of memory?
+   → Reduce batch size: +bs=128
+   → Reduce views: +V=2
+
+   Dataset download fails?
+   → Check internet connection
+   → Clear cache: rmdir /s %userprofile%\.cache\huggingface\datasets
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 RECOMMENDED WORKFLOW
+
+   1. cd C:\Users\leric\Downloads\lejepa.worktrees\agents-minimal-lejepa-training-local
+   
+   2. Run quick test:
+      install_and_run.bat
+   
+   3. Verify it works (~10 minutes)
+   
+   4. Monitor on wandb:
+      https://wandb.ai/your-username/LeJEPA
+   
+   5. Run full training:
+      full_training.bat
+   
+   6. Experiment with hyperparameters!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📄 FILES CREATED
+
+   minimal_train.py           ← Main training script
+   install_only.bat           ← Install deps only
+   install_and_run.bat        ← Install + quick test (START HERE!)
+   full_training.bat          ← Full 800-epoch training
+   README_SETUP.md            ← Complete setup guide
+   SETUP_GUIDE.md             ← Configuration reference
+   QUICK_START.txt            ← This file
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎓 WHAT YOU'LL LEARN
+
+   ✓ LeJEPA self-supervised learning
+   ✓ Vision Transformer training
+   ✓ SIGReg loss function
+   ✓ Mixed precision (bfloat16) training
+   ✓ Online linear probing
+   ✓ Hydra configuration system
+   ✓ Weights & Biases experiment tracking
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+READY? Let's go!
+
+   install_and_run.bat
+
